@@ -6,7 +6,7 @@ app's **Learn feed** — two JSON files the app pulls at runtime.
 
 ## Deployment / repo shape
 
-GitHub Pages serves **branch `main`, path `/docs`**. So **`docs/` is the public site
+**Cloudflare Pages** (project `gout-tracker-landing-page`, custom domain `goutly.xboostapp.io`) serves **branch `main`, output dir `docs`** (no build command; every push to `main` deploys). GitHub Pages was turned off on 2026-12-30. So **`docs/` is the public site
 root**, and anything *outside* `docs/` is version-controlled but **never served**.
 That boundary — not `.gitignore` — is what keeps internal files private. (`.gitignore`
 now only ignores `.DS_Store`; everything else is committed.)
@@ -14,7 +14,7 @@ now only ignores `.DS_Store`; everything else is committed.)
 - **`docs/` — public (served):**
   - Marketing: `index.html`, `privacy.html`, `terms.html`, `support.html`,
     `styles.css`, `script.js`, `assets/`
-  - `CNAME` (custom domain must live in the served dir), `.nojekyll`
+  - `_seo/t.js` tag in each page's `<head>`: the first-party, cookieless seo-engine tracker. `/_seo/*`, `/guides*`, `/compare*`, `/tools*` on this domain are served by the seo-engine Worker (XboostiOS/seo-engine), not this repo.
   - Learn feed (the app fetches these `/content/…` URLs): `docs/content/feed-knowledge.json` → `/content/feed-knowledge.json`,
     `docs/content/feed-news.json` → `/content/feed-news.json`,
     `docs/content/img/<id>.<ext>` → `/content/img/<id>.<ext>`
@@ -23,8 +23,7 @@ now only ignores `.DS_Store`; everything else is committed.)
   served `docs/content/` — same name, different dir.)
 - **`CLAUDE.md`** (this file) — internal, at repo root.
 
-To change the served set, move files in/out of `docs/`. Pages source is set via
-`gh api -X PUT repos/XboostiOS/gout_tracker_landing_page/pages -f 'source[branch]=main' -f 'source[path]=/docs'`.
+To change the served set, move files in/out of `docs/`. Cloudflare Pages redirects `/x.html` to `/x` (308); old `.html` links keep working. Learn-feed JSON is served as `application/json`.
 
 ## Two Learn-feed tasks
 
